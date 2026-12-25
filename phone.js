@@ -44,7 +44,8 @@ function studio(renderer) {
 
 function start(logo, box, grab, still) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  let ratio = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   scene.environment = studio(renderer);
@@ -87,34 +88,56 @@ function start(logo, box, grab, still) {
   scene.add(left, right);
 
   // Dragging adds a spin on top of the pose, which then eases back.
-  const spin = { yaw: 0, pitch: 0, v: 0 };
-  let drag = null, halfW = 1, halfH = 1;
-  grab.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; spin.v = 0; grab.setPointerCapture(e.pointerId); });
+  const spin = { yaw: 0, pitch: 0, v: 0 };  // v is in radians a second
+  let drag = null, home = 0, shown = true, slow = 0, frames = 0, halfW = 1, halfH = 1;
+  grab.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, t: e.timeStamp }; spin.v = 0; grab.setPointerCapture(e.pointerId); });
   grab.addEventListener('pointermove', e => {
     if (!drag) return;
-    spin.v = (e.clientX - drag.x) * .008; spin.yaw += spin.v;
-    spin.pitch = Math.max(-.6, Math.min(.6, spin.pitch + (e.clientY - drag.y) * .004));
-    drag = { x: e.clientX, y: e.clientY };
+    const turn = (e.clientX - drag.x) * .008, dt = Math.max(e.timeStamp - drag.t, 1) / 1000;
+    spin.yaw += turn;
+    spin.v += (Math.max(-9, Math.min(9, turn / dt)) - spin.v) * .5;
+    // On touch, up and down belongs to scrolling, so it doesn't tilt the phone.
+    if (e.pointerType !== 'touch') spin.pitch = Math.max(-.6, Math.min(.6, spin.pitch + (e.clientY - drag.y) * .004));
+    drag = { x: e.clientX, y: e.clientY, t: e.timeStamp };
     if (still) draw(0);
   });
-  const drop = () => { drag = null; };
+  const drop = e => {
+    if (!drag) return;
+    if (e.type === 'pointercancel' || e.timeStamp - drag.t > 80) spin.v = 0;  // held still, or became a scroll: no flick
+    drag = null;
+    // Come to rest facing the way it was heading, never more than about half a turn away.
+    home = Math.round((spin.yaw + spin.v * .2) / (Math.PI * 2)) * Math.PI * 2;
+  };
   grab.addEventListener('pointerup', drop);
   grab.addEventListener('pointercancel', drop);
 
-  function draw(t) {
+  // If the device can't keep up, draw fewer pixels rather than fewer frames.
+  function pace(dt) {
+    if (dt <= 0 || dt >= .1 || ratio <= 1) return;
+    frames++; if (dt > .022) slow++;
+    if (frames < 60) return;
+    if (slow > 30) { ratio = Math.max(1, ratio - .5); renderer.setPixelRatio(ratio); }
+    frames = slow = 0;
+  }
+
+  function draw(t, dt = 0) {
     if (!drag && !still) {
-      spin.yaw += spin.v; spin.v *= .94;
-      const home = Math.round(spin.yaw / (Math.PI * 2)) * Math.PI * 2;
-      if (Math.abs(spin.v) < .01) { spin.yaw += (home - spin.yaw) * .04; spin.pitch *= .95; }
+      // A critically damped spring, solved exactly so every refresh rate gets the same motion.
+      const k = 4, off = spin.yaw - home, c = spin.v + k * off, fade = Math.exp(-k * dt);
+      spin.yaw = home + (off + c * dt) * fade;
+      spin.v = (spin.v - k * c * dt) * fade;
+      spin.pitch *= fade;
     }
     const beat = still ? .5 : (Math.sin(t * 1.5) + 1) / 2;
     left.intensity = 3 + 16 * beat; right.intensity = 3 + 16 * (1 - beat);
     const scale = pose.s * halfH * 2 / H;
     phone.scale.setScalar(scale);
     phone.position.set(pose.x * halfW, (pose.y + intro.y) * halfH + (still ? 0 : Math.sin(t * .9) * .02), 0);
-    phone.rotation.set(pose.pitch + spin.pitch, pose.yaw + intro.yaw + spin.yaw + (still ? 0 : Math.sin(t * .55) * .08), pose.roll);
+    phone.rotation.set(pose.pitch + spin.pitch, pose.yaw + intro.yaw + spin.yaw + (still ? 0 : Math.sin(t * .55) * .05), pose.roll);
     phone.visible = Math.abs(pose.y + intro.y) < 1 + pose.s * 1.3;
-    renderer.render(scene, camera);
+    if (phone.visible || shown) renderer.render(scene, camera);  // one last frame clears it, then rest
+    if (phone.visible) pace(dt);
+    shown = phone.visible;
   }
 
   function resize() {
@@ -122,6 +145,7 @@ function start(logo, box, grab, still) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.position.z = 6.5; camera.updateProjectionMatrix();
+    shown = true;
     halfH = 6.5 * Math.tan(13 * Math.PI / 180); halfW = halfH * camera.aspect;
     draw(0);
   }
