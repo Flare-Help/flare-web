@@ -1,66 +1,115 @@
 @font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(assets/fonts/SourceSans3.woff2) format("woff2");font-weight:200 900;font-display:swap}
-:root{color-scheme:dark;--black:#050506;--red:#ff424b;--white:#fff6f4;--ash:#b9a9a8;--pad:clamp(20px,5vw,72px)}
+@font-face{font-family:"Chakra Petch";src:url(assets/fonts/ChakraPetch-Bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--black:#050506;--red:#ff424b;--sos:#ee2028;--amber:#f0a43c;--white:#fff6f4;--ash:#b9a9a8;--line:#3a2527;--pad:clamp(20px,5vw,72px);--gap:clamp(72px,11vw,150px)}
+
+/* Phones first. Wider screens are at the end. */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--black);color:var(--white);font:20px/1.45 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0}
-h1,h2,.brand,.cta{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.045em}
-h1{font-size:clamp(48px,7.4vw,116px);line-height:1.02;max-width:6.4em}
-h2{font-size:clamp(56px,9.4vw,150px);line-height:1.1}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--white);font:19px/1.45 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,p,ol,dl,dd{margin:0;padding:0}
+h1,h2,h3,dt,.brand,.cta{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(46px,13.5vw,60px);line-height:1.02}
+h2{font-size:clamp(38px,10.5vw,84px);line-height:1.05}
+h3,dt{font-size:26px;line-height:1.15;letter-spacing:-.03em}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--white);outline-offset:4px;border-radius:6px}
+.note{color:var(--ash);font-size:17px}
 
-#stage{position:absolute;z-index:3;inset:0 0 auto;height:100svh;pointer-events:none}
-.anim #stage{position:fixed;height:100lvh}
-#stage canvas{display:block;width:100%;height:100%}
-
-header{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px var(--pad)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
 .brand{display:inline-flex;align-items:center;gap:10px;font-size:24px;text-decoration:none;min-height:44px}
-.small-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--white);color:#000;font-weight:600;font-size:17px;text-decoration:none}
-.cta{display:inline-flex;align-items:center;min-height:66px;padding:0 36px;border-radius:999px;background:var(--red);color:#120203;font-size:21px;letter-spacing:-.02em;text-decoration:none;transition:background .15s}
-.cta:hover{background:#ff7474}
-.act{margin-top:36px}.act p{margin-top:16px;color:var(--ash);font-size:18px}
+.small-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:17px;text-decoration:none}
+.cta{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border-radius:999px;background:var(--white);color:#120203;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.cta:focus-visible,.small-cta:focus-visible{border-radius:999px}
 
-.hero{position:relative;height:100svh;min-height:600px;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden}
-.smoke{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 73% 46%,#6d0d14,#0000 45%)}
-.pitch{position:relative;z-index:1;max-width:min(52vw,900px)}
-.grab{position:absolute;inset:0 0 0 auto;width:46%;cursor:grab;touch-action:pan-y}
-.grab:active{cursor:grabbing}
-.flat{position:absolute;left:50%;top:50%;height:min(72%,640px);aspect-ratio:.47;transform:translate(-50%,-50%) rotate(5deg);border-radius:44px;background:#000;border:5px solid #4b2024;display:grid;place-items:center}
-.flat img{width:44%}.has-3d .flat{display:none}
+/* The phone's stage sticks to the top while the steps slide up behind it. */
+.pitch{padding:24px var(--pad) 0}
+.pitch .cta{margin-top:26px}
+.pitch .note{margin-top:12px;text-align:center}
+.stage{position:sticky;top:0;z-index:1;height:62svh;display:grid;grid-template-rows:100%;place-items:center;background:radial-gradient(ellipse 50% 48% at 50% 50%,#6a0e16,#0000),var(--black);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage::after{content:"";position:absolute;inset:100% 0 auto;height:28px;background:linear-gradient(var(--black),#0000);pointer-events:none}
+.stage img{height:84%;max-height:100%;pointer-events:none;width:auto;border:5px solid #000;outline:2px solid #5b3a3d;border-radius:26px;-webkit-user-drag:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.stage.live canvas{opacity:1}.stage.live img{opacity:0;transition:opacity .3s}
+.steps{list-style:none}
+.steps li{min-height:66svh;padding:0 var(--pad)}
+.steps li:first-child{padding-top:10svh}
+.steps li>div{padding-top:28px}
+.steps h2{font-size:clamp(30px,8.4vw,38px)}
+.steps p{color:var(--ash);margin-top:10px;max-width:26em}
 
-.step{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:40px var(--pad)}
-.step h2{overflow:hidden}.step span{display:block}
-.step p{font-size:clamp(20px,1.9vw,28px);line-height:1.3;max-width:11em}
-.steps{background:radial-gradient(ellipse 46% 50% at 50% 50%,#4a0a10,#0000)}
-.anim .steps{position:relative;height:100svh}
-.anim .step{position:absolute;inset:0}
-.anim .step:not(:first-child) p{opacity:0}
+.try{display:grid;justify-items:center;gap:32px;text-align:center;padding:var(--gap) var(--pad)}
+.try p{color:var(--ash);max-width:19em;min-height:2.9em}
 
-.list{overflow:clip;padding:clamp(90px,14vh,170px) var(--pad)}
-.list div{--line:1;position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:clamp(20px,3vh,36px) 0}
-.list div::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--red);transform:scaleX(var(--line));transform-origin:left}
-.list p{color:var(--ash);width:17em;flex:none}
+/* The app's SOS button. The ring only moves with transform and opacity, so it stays cheap to draw. */
+.sos{position:relative;display:grid;place-content:center;justify-items:center;width:min(66vw,280px);aspect-ratio:1;border:0;border-radius:50%;background:var(--sos);color:#0a0203;font:700 20px/1 "Chakra Petch",Manrope,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .12s,background-color .15s}
+.sos:active{transform:scale(.96)}
+.sos:focus-visible{border-radius:50%}
+.sos b{font-size:84px;line-height:1}
+.sos small{font-size:18px}.sos small:empty{display:none}
+.sos[data-state=again],.sos[data-level="1"]{background:var(--amber)}
+.sos[data-state=again] b,.sos[data-state=done] b{font-size:36px;margin-bottom:8px}
+.sos[data-state=count] b{font-size:120px}
+.sos::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;color:var(--sos);opacity:0;pointer-events:none}
+.sos[data-state=done]::after{animation:ring 1.6s ease-out 2}
+@keyframes ring{from{transform:none;opacity:.9}to{transform:scale(1.35);opacity:0}}
 
-.download{position:relative;height:100svh;min-height:600px;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden;color:#120203}
-.fire{--r:1;position:absolute;inset:0;background:var(--red);clip-path:circle(calc(var(--r)*150vmax) at 73% 50%)}
-.download h2{white-space:nowrap}
-.download .cta{background:#000;color:var(--white)}.download .cta:hover{background:#3a0a0e}
-.download .act p{color:inherit}
+.more{padding:0 var(--pad) var(--gap)}
+.more article{display:grid;gap:22px;align-content:start}
+.more article p{color:var(--ash);margin-top:8px;max-width:26em}
+.more article p{margin-top:-14px}
+.more img{width:100%;border:1px solid var(--line);border-radius:24px}
 
-footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:36px var(--pad);color:var(--ash);font-size:18px}
-footer p{max-width:44em}footer a{padding:10px 0}
+.pair{display:grid;gap:56px;margin-top:36px}
+.pair img{max-width:480px}
+dl{margin:56px 0 24px;border-top:1px solid var(--line)}
+dl div{padding:20px 0;border-bottom:1px solid var(--line)}
+dd{color:var(--ash);margin-top:4px}
 
-@media(max-width:820px){
-  .hero,.download{align-items:flex-start;padding-top:100px}
-  .pitch{max-width:none}.act{margin-top:22px}.act p{margin-top:12px}
-  .grab{inset:auto 0 0;width:auto;height:52%}
-  .flat{height:90%}
-  .step{flex-direction:column;align-items:center;text-align:center;padding-block:7svh}
-  .step h2{font-size:72px}.step p{font-size:22px;max-width:15em}
-  .list div{flex-direction:column;gap:4px}.list p{width:auto}
-  .fire{clip-path:circle(calc(var(--r)*150vmax) at 50% 72%)}
-  .download h2{font-size:clamp(56px,17vw,84px)}
-  footer{flex-direction:column;align-items:flex-start}
+.download{background:var(--red);color:#120203;padding:72px var(--pad)}
+.download h2{font-size:clamp(60px,18vw,150px)}
+.download .cta{background:#000;color:var(--white);margin:28px 0 16px}
+.download p{max-width:28em}
+
+footer{display:grid;gap:12px;padding:32px var(--pad) calc(32px + env(safe-area-inset-bottom));color:var(--ash);font-size:17px}
+footer p{max-width:44em}footer a{justify-self:start;padding:10px 0}
+
+@media(hover:hover){.cta:hover{background:#ffd9d6}.download .cta:hover{background:#3a0a0e}.small-cta:hover{border-color:var(--ash)}}
+
+@media(min-width:700px){
+  .cta{display:inline-flex}
+  .pitch .note{text-align:left}
+  .pair{grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+  .pair article{grid-template-rows:subgrid;grid-row:span 3}
+  dl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+  dl div{border:0}
+  footer{grid-template-columns:1fr auto;align-items:center;gap:32px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Room for two columns: words on the left, phone on the right. */
+@media(min-width:900px),(min-width:560px) and (orientation:landscape){
+  .story{display:grid;grid-template-columns:1.15fr 1fr}
+  .pitch{grid-area:1/1;align-self:center;padding-right:0}
+  .pitch .note{text-align:left}
+  .stage{grid-area:1/2/3;height:100svh;align-self:start}
+  .stage::after{content:none}
+  .story{grid-template-rows:calc(100svh - 72px) auto}
+  .steps{grid-area:2/1}
+  .steps li,.steps li:first-child{min-height:100svh;padding:0 0 0 var(--pad);display:grid;align-content:center}
+  .steps li>div{padding:0}
+  .steps h2{font-size:clamp(32px,5.4vw,80px)}
+  h1{font-size:clamp(40px,7.2vw,112px)}
+}
+@media(min-width:900px){
+  body{font-size:20px}
+  .pitch .cta{margin-top:36px;min-height:66px;padding:0 36px}
+  .sos{width:340px}.sos b{font-size:110px}
+  .sos[data-state=again] b,.sos[data-state=done] b{font-size:46px}
+  .sos[data-state=count] b{font-size:150px}
+}
+/* Pictures ease in as they arrive, run by the browser itself. */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .more img,.download h2{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes arrive{from{opacity:.2;transform:translateY(48px)}}
+}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sos{transition:none}.sos::after{animation:none!important}}

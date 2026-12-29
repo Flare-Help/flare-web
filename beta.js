@@ -11,7 +11,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases`)
       if (!apk) continue;
       document.querySelectorAll('[data-beta]').forEach(a => { a.href = apk.browser_download_url; });
       const mb = Math.round(apk.size / 1048576);
-      document.querySelector('[data-beta-note]').textContent = `Free for Android, ${mb} MB`;
+      document.querySelector('[data-beta-note]').textContent = `${release.name || 'Beta'}. Free for Android, ${mb}\u00a0MB`;
       return;
     }
   })

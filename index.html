@@ -4,58 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flare, the personal safety app</title>
-<meta name="claude:search" content="Landing page for Flare, a personal safety and SOS app for Android. A 3D phone showing the Flare flame logo turns in front of drifting red flare smoke, all in red and black. The phone travels down the page as visitors scroll, ending at a beta download.">
-<meta name="description" content="Flare is a personal safety app for Android. Send an SOS with your location, ask nearby volunteers to respond, and keep your group in the loop. Download the beta.">
+<meta name="claude:search" content="Landing page for Flare, a personal safety and SOS app for Android. A 3D phone turns as visitors scroll, showing a new app screen at each step of an SOS. Below it are an SOS button to try and a beta download, all in red and black.">
+<meta name="description" content="Flare is a personal safety app for Android. One tap sends an SOS to your contacts and nearby users. Download the beta.">
 <meta name="theme-color" content="#050506">
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="stage" aria-hidden="true"></div>
-<div id="smooth-wrapper"><div id="smooth-content">
-
 <header>
   <a class="brand" href="#top" aria-label="Flare home"><img src="assets/logo.png" alt="" width="21" height="32">Flare</a>
   <a class="small-cta" href="#download">Get the beta</a>
 </header>
 
 <main>
-<section class="hero" id="top">
-  <canvas class="smoke" aria-hidden="true"></canvas>
-  <div class="pitch">
-    <h1>Ask for help in two taps.</h1>
-    <div class="act">
-      <a class="cta" data-beta href="https://github.com/Flare-Help/flare-web/releases">Download the beta</a>
-      <p data-beta-note>Free for Android</p>
-    </div>
+<div class="story" id="top">
+  <section class="pitch">
+    <h1>Ask for help in one tap.</h1>
+    <a class="cta" data-beta href="https://github.com/Flare-Help/flare-web/releases">Download the beta</a>
+    <p class="note" data-beta-note>Free for Android</p>
+  </section>
+  <div class="stage"><img src="assets/screens/home.webp" width="560" height="1187" alt="The Flare app on a phone, showing a large red SOS button"></div>
+  <ol class="steps" aria-label="What happens after you tap">
+    <li><div><h2>You get three seconds</h2><p>Tapped by mistake? Tap again during the countdown and nothing goes out.</p></div></li>
+    <li><div><h2>Flare looks for responders</h2><p>People who respond appear on the radar as they get close.</p></div></li>
+    <li><div><h2>Your PIN ends it</h2><p>A wrong PIN leaves the SOS running, even if someone else has your phone.</p></div></li>
+  </ol>
+</div>
+
+<section class="try" aria-labelledby="try-title">
+  <h2 id="try-title">Try the button</h2>
+  <button class="sos" type="button" data-state="idle" aria-describedby="sos-status"><b>SOS</b><small></small></button>
+  <p id="sos-status" role="status">Go on, tap it. This page sends nothing.</p>
+</section>
+
+<section class="more" aria-labelledby="more-title">
+  <h2 id="more-title">For ordinary days too</h2>
+  <div class="pair">
+    <article>
+      <h3>Mark a street safe or unsafe</h3><p>Add a photo or video. An admin checks it before it reaches the map.</p>
+      <img src="assets/screens/mark-area.webp" width="720" height="1000" loading="lazy" alt="A form marking an area as unsafe because the path is dark, with a photo attached">
+    </article>
+    <article>
+      <h3>Find something you lost</h3><p>Ask Flare users within 5 km to look out for it.</p>
+      <img src="assets/screens/lost-item.webp" width="720" height="1000" loading="lazy" alt="The lost item form, with a button that says Broadcast within 5 km">
+    </article>
   </div>
-  <div class="grab" role="img" aria-label="A black phone showing the red Flare flame logo"><div class="flat"><img src="assets/logo.png" alt=""></div></div>
-</section>
-
-<section class="steps" aria-label="What happens when you press SOS">
-  <div class="step"><h2><span>Tap</span></h2><p>Press SOS and confirm.</p></div>
-  <div class="step"><h2><span>Locate</span></h2><p>Your position goes with it.</p></div>
-  <div class="step"><h2><span>Ask</span></h2><p>Available volunteers get the request.</p></div>
-  <div class="step"><h2><span>Track</span></h2><p>See who accepts and who is on the way.</p></div>
-</section>
-
-<section class="list" aria-label="Also in Flare">
-  <div><h2>Groups</h2><p>Chat with your people. Share an SOS with them.</p></div>
-  <div><h2>Map</h2><p>Reviewed reports and safety spots nearby.</p></div>
-  <div><h2>Contacts</h2><p>They agree before Flare texts them.</p></div>
-  <div><h2>Volunteer</h2><p>Respond when you’re free.</p></div>
+  <dl>
+    <div><dt>Groups</dt><dd>Chat with your people and choose who gets your SOS.</dd></div>
+    <div><dt>Community</dt><dd>Read and post safety tips.</dd></div>
+    <div><dt>Volunteer</dt><dd>Apply to respond when you’re free.</dd></div>
+  </dl>
+  <p class="note">Screens show sample data.</p>
 </section>
 
 <section class="download" id="download">
-  <div class="fire" aria-hidden="true"></div>
-  <div class="pitch">
-    <h2>Get Flare.</h2>
-    <div class="act">
-      <a class="cta" data-beta href="https://github.com/Flare-Help/flare-web/releases">Download the beta</a>
-      <p>Android may ask you to allow installs from your browser.</p>
-    </div>
-  </div>
+  <h2>Get Flare.</h2>
+  <a class="cta" data-beta href="https://github.com/Flare-Help/flare-web/releases">Download the beta</a>
+  <p>Needs a 64-bit ARM phone with Android 7.0 or later. Android may ask you to allow installs from your browser.</p>
 </section>
 </main>
 
@@ -63,14 +69,10 @@
   <p>Flare is in beta and is not an emergency service. In immediate danger, call your local emergency number first.</p>
   <a href="https://github.com/Flare-Help">GitHub</a>
 </footer>
-</div></div>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/ScrollSmoother.min.js"></script>
-<script src="assets/vendor/SplitText.min.js"></script>
 <script src="beta.js"></script>
+<script src="sos.js"></script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-<script type="module" src="motion.js"></script>
+<script type="module" src="phone.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ The website for Flare, the personal safety app. Plain HTML, CSS and JavaScript w
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. Opening `index.html` directly from disk won't load the 3D phone.
+Open http://localhost:8000.
 
 ## Publish it
 
@@ -21,7 +21,7 @@ Create a release on this repository, tick "Set as a pre-release" and attach the 
 ## Files
 
 - `index.html`, `style.css`: the page
-- `motion.js`: smooth scrolling and scroll animations, using GSAP 3 (its standard no-charge licence)
-- `phone.js`: the 3D phone, using the copy of three.js 0.180.0 in `assets/vendor`
-- `smoke.js`: the burning flare behind the phone, drawn in code
+- `phone.js`: the 3D phone, using the copy of three.js 0.180.0 in `assets/vendor`. CSS holds it in place and scrolling turns it
+- `sos.js`: the SOS button visitors can try. It never sends anything
 - `beta.js`: the download buttons
+- `assets/screens`: cropped screenshots from the app, using sample data
